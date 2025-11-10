@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+     
+    <meta charset="UTF-8">
+     
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>CuerpoSano</title>
+     
+    <link rel="stylesheet" href="../HTML/CSS/style.css">
+</head>
+
+<body>
+
+        <header class="navbar">
+            <div class="menu-container">
+                  <button class="menu-btn" id="menu-btn">☰</button>
+                  <div class="logo">CuerpoSano</div>
+                </div>
+
+
+                <button class="menu-btn-right" id="menu-btn-right">☰</button>
+
+            <nav class="nav-links">
+                  <button class="close-btn-right" id="close-btn-right">×</button>
+                  <a href="#entrenadores">Entrenadores</a>
+                  <a href="#clases">Clases</a>
+                  <a href="#planes">Planes</a>
+                  <a href="horarios.html">Horario</a>
+                  <a href="contacto.html">Contacto</a>
+                  <button id="modoNocturnoBtn" class="modo-btn">🌙</button>
+                </nav>
+
+          </header>
+
+        <aside id="sidebar" class="sidebar">
+            <button class="close-btn" id="close-btn">×</button>
+            <ul>
+                  <li><a href="clases.html">Clases</a></li>
+                  <li><a href="actividades.html">Actividades</a></li>
+                  <li><a href="Entrenadores.html">Entrenadores</a></li>
+                  <li><a href="miembros.html">Miembros</a></li>
+                  <li><a href="membresias.html">Membresias</a></li>
+                  <li><a href="http://localhost:3000/pagos">Pagos</a></li>
+                  <li><a href="http://localhost:3000/ingresos">Reportes de Ingresos</a></li>
+                  <li><a href="http://localhost:3000/asistencia">Reportes de Asistencia</a></li>
+                </ul>
+          </aside>
+
+        <div id="overlay" class="overlay"></div>
+
+        <section class="hero-slider">
+            <div class="hero-slide active" style="background-image: url('../ASSETS/img/fondo_1.jpg');">
+                  <div class="overlay active"></div>
+                  <div class="hero-content">
+                        <h1>Entrena tu cuerpo fortalece tu mente</h1>
+                        <p>Superá tus límites cada día</p>
+                      </div>
+                </div>
+
+            <div class="hero-slide" style="background-image: url('../ASSETS/img/fondo_2.jpg');">
+                  <div class="overlay active"></div>
+                  <div class="hero-content">
+                        <h1>Entrena con expertos</h1>
+                        <p>Nuestros entrenadores certificados te guiarán en cada paso</p>
+                      </div>
+                </div>
+
+            <div class="hero-slide" style="background-image: url('../ASSETS/img/fondo_3.jpg');">
+                  <div class="overlay active"></div>
+                  <div class="hero-content">
+                        <h1>Tu bienestar es nuestra meta</h1>
+                        <p>Un cuerpo sano comienza con una mente fuerte</p>
+                        </div>
+                </div>
+          </section>
+
+        <section class="stats">
+            <h2>Números que Hablan</h2>
+            <p>Nuestra comunidad crece cada día y nuestros resultados lo demuestran</p>
+
+            <div class="stats-grid">
+                  <div class="stat-card">
+                        <span class="circle"></span>
+                                <h3 id="miembrosActivosContador">2,500+</h3>
+                        <p>Miembros Activos</p>
+                      </div>
+                  <div class="stat-card">
+                        <span class="circle"></span>
+                                <h3 id="entrenadoresContador">25</h3>
+                        <p>Entrenadores Certificados</p>
+                      </div>
+                  <div class="stat-card">
+                        <span class="circle"></span>
+                        <h3>100%</h3>
+                        <p>Clientes Satisfechos</p>
+                      </div>
+                </div>
+          </section>
+
+        <section class="trainers" id="entrenadores">
+            <h2>Nuestros Entrenadores</h2>
+            <p>Conoce a nuestro equipo de profesionales certificados</p>
+
+                <div class="trainer-cards" id="trainer-cards-container">
+                      </div>
+    </section>
+
+        <section class="class" id="clases">
+            <div class="container_Class">
+                  <h2>Nuestras Clases Más Populares</h2>
+                  <p>Descubre la variedad de clases que ofrecemos para todos los niveles</p>
+                </div>
+
+            <div class="cards-container" id="clases-container">
+                  <div class="card">
+                        <img src="../ASSETS/img/clase_crossfit.jpg" alt="Crossfit">
+                        <div class="card-content">
+                              <h3>Crossfit Intenso</h3>
+                              <p>Entrenamiento funcional de alta intensidad.</p>
+                            </div>
+                      </div>
+
+                  <div class="card">
+                        <img src="../ASSETS/img/clase_zumba.jpg" alt="Zumba">
+                        <div class="card-content">
+                              <h3>Zumba</h3>
+                              <p>Baile fitness lleno de energía y diversión.</p>
+                            </div>
+                      </div>
+
+                  <div class="card">
+                        <img src="../ASSETS/img/clase_yoga.jpg" alt="Yoga">
+                        <div class="card-content">
+                              <h3>Yoga Flow</h3>
+                              <p>Secuencias fluidas para flexibilidad y relajación.</p>
+                            </div>
+                      </div>
+                </div>
+          </section>
+
+        <section class="plans" id="planes">
+            <h2>Elige Tu Plan Perfecto</h2>
+            <p>Tenemos el plan ideal para cada objetivo y presupuesto</p>
+
+                <div class="plans-grid" id="plans-container">
+                        </div>
+    </section>
+
+        <footer>
+            <div class="footer-container">
+                  <div class="footer-left">
+                        <img src="../ASSETS/img/logo-unaj-2016-01.jpg" alt="icono UNAJ" class="unaj-icon">
+                      </div>
+                  <div class="footer-center">
+                        <h2>Ingeniería de Software I - UNAJ</h2>
+                      </div>
+                  <div class="footer-right">
+                        <h2>CuerpoSano</h2>
+                      </div>
+                </div>
+            <div class="footer-bottom">
+                  <p>© 2025 CuerpoSano. Todos los derechos reservados.</p>
+                </div>
+          </footer>
+
+       
+    <script src="../HTML/JS/index.js"></script>
+</body>
+
+</html>

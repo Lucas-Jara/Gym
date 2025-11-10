@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Membresías - CuerpoSano</title>
+  <link rel="stylesheet" href="../HTML/CSS/style.css" />
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="navbar">
+    <div class="menu-container">
+      <button class="menu-btn" id="menu-btn">☰</button>
+      <div class="logo">CuerpoSano</div>
+    </div>
+
+    <!-- Botón sidebar derecho (solo visible en móvil) -->
+    <button class="menu-btn-right" id="menu-btn-right">☰</button>
+
+    <nav class="nav-links">
+      <button class="close-btn-right" id="close-btn-right">×</button> <!-- botón cierre -->
+      <a href="index.html">Inicio</a>
+      <a href="horarios.html">Horario</a>
+      <a href="contacto.html">Contacto</a>
+      <button id="modoNocturnoBtn" class="modo-btn">🌙</button>
+    </nav>
+  </header>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside id="sidebar" class="sidebar">
+    <button class="close-btn" id="close-btn">×</button>
+    <ul>
+      <li><a href="clases.html">Clases</a></li>
+      <li><a href="actividades.html">Actividades</a></li>
+      <li><a href="entrenadores.html">Entrenadores</a></li>
+      <li><a href="miembros.html">Miembros</a></li>
+      <li><a href="membresias.html">Membresías</a></li>
+            <li><a href="http://localhost:3000/pagos">Pagos</a></li>
+            <li><a href="http://localhost:3000/ingresos">Reportes de Ingresos</a></li>
+            <li><a href="http://localhost:3000/asistencia">Reportes de Asistencia</a></li>
+    </ul>
+  </aside>
+
+  <!-- ================= OVERLAY ================= -->
+  <div id="overlay" class="overlay"></div>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="main-container">
+    <!-- ===== GESTIÓN DE DESCUENTOS ===== -->
+    <section class="gestor">
+      <h1>Gestión de Descuentos</h1>
+
+      <!-- ===== BOTONES SUPERIORES ===== -->
+      <div class="btn-row">
+        <button id="btnRegistrarDesc" class="btn btn-save">Nuevo Descuento</button>
+        <button id="btnConsultarDesc" class="btn btn-save">Consultar Descuento</button>
+      </div>
+
+      <!-- ===== MODAL REGISTRO / MODIFICACIÓN ===== -->
+      <div id="modalDescuento" class="modal">
+        <div class="modal-content">
+          <form id="descuentoForm">
+            <input type="hidden" id="descuentoId" />
+
+            <div class="form-group">
+              <label for="descripcionDescuento">Descripción:</label>
+              <input type="text" id="descripcionDescuento" required />
+            </div>
+
+            <div class="form-group">
+              <label for="porcentajeDescuento">Porcentaje (%):</label>
+              <input type="number" id="porcentajeDescuento" required />
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn-save">Guardar</button>
+              <button type="button" id="cancelarDescuentoBtn" class="btn btn-secondary">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===== MODAL CONSULTA DESCUENTO ===== -->
+      <div id="modalConsultaDescuento" class="modal">
+        <div class="modal-content small">
+          <h3>Consultar Descuento</h3>
+          <input type="text" id="buscarDescuentoInput" placeholder="Nombre o ID del Descuento" />
+          <div class="btn-group">
+            <button id="confirmarConsultaDescuentoBtn" class="btn btn-save">Consultar</button>
+            <button id="cancelarConsultaBtn" class="btn btn-secondary">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MODAL DETALLES DESCUENTO ===== -->
+      <div id="modalDetalleDescuento" class="modal">
+        <div class="modal-content">
+          <h3>Detalles del Descuento</h3>
+          <div id="detalleContenidoDescuento"></div>
+          <div class="btn-group">
+            <button id="btnEditarDescuento" class="btn btn-edit btn-small">Modificar</button>
+            <button id="btnEliminarDescuento" class="btn btn-delete btn-small">Eliminar</button>
+            <button id="btnCerrarDetalleDescuento" class="btn btn-secondary btn-small">Cerrar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LISTADO DE DESCUENTOS ===== -->
+      <h2>Listado de Descuentos</h2>
+      <table id="descuentosTabla" class="tabla-gestion">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Porcentaje</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ===== GESTIÓN DE TIPOS DE MEMBRESÍA ===== -->
+    <section class="gestor">
+      <h1>Gestión de Tipos de Membresía</h1>
+
+      <!-- ===== BOTONES SUPERIORES ===== -->
+      <div class="btn-row">
+        <button id="btnRegistrarTipo" class="btn btn-save">Nuevo Tipo</button>
+        <button id="btnConsultarTipo" class="btn btn-save">Consultar Tipo</button>
+      </div>
+
+      <!-- ===== MODAL REGISTRO / MODIFICACIÓN TIPO ===== -->
+      <div id="modalTipo" class="modal">
+        <div class="modal-content">
+          <form id="tipoForm">
+            <input type="hidden" id="tipoId" />
+
+            <div class="form-group">
+              <label for="nombreTipo">Nombre:</label>
+              <input type="text" id="nombreTipo" required />
+            </div>
+
+            <div class="form-group">
+              <label for="duracionTipo">Duración (días):</label>
+              <input type="number" id="duracionTipo" required />
+            </div>
+
+            <div class="form-group">
+              <label for="costoTipo">Costo ($):</label>
+              <input type="number" id="costoTipo" required />
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn-save">Guardar</button>
+              <button type="button" id="cancelarTipoBtn" class="btn btn-secondary">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===== MODAL CONSULTA TIPO ===== -->
+      <div id="modalConsultaTipo" class="modal">
+        <div class="modal-content small">
+          <h3>Consultar Tipo</h3>
+          <input type="text" id="buscarTipoInput" placeholder="Nombre o ID del Tipo de Membresía" />
+          <div class="btn-group">
+            <button id="confirmarConsultaTipoBtn" class="btn btn-save">Consultar</button>
+            <button id="cancelarConsultaBtn" class="btn btn-secondary">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MODAL DETALLES TIPO ===== -->
+      <div id="modalDetalleTipo" class="modal">
+        <div class="modal-content">
+          <h3>Detalles del Tipo de Membresía</h3>
+          <div id="detalleContenidoTipo"></div>
+          <div class="btn-group">
+            <button id="btnEditarTipo" class="btn btn-edit btn-small">Modificar</button>
+            <button id="btnEliminarTipo" class="btn btn-delete btn-small">Eliminar</button>
+            <button id="btnImprimirDetalle" class="btn btn-save btn-small">Imprimir</button>
+            <button id="btnCerrarDetalleTipo" class="btn btn-secondary btn-small">Cerrar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LISTADO DE TIPOS ===== -->
+      <h2>Listado de Tipos de Membresía</h2>
+      <table id="tiposMembresiaTabla" class="tabla-gestion">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Costo</th>
+            <th>Duración</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-left">
+        <img src="../ASSETS/img/logo-unaj-2016-01.jpg" alt="icono UNAJ" class="unaj-icon" />
+      </div>
+      <div class="footer-center">
+        <h2>Ingeniería de Software I - UNAJ</h2>
+      </div>
+      <div class="footer-right">
+        <h2>CuerpoSano</h2>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 CuerpoSano. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="../HTML/JS/index.js"></script>
+  <script src="../HTML/JS/utils.js"></script>
+  <script src="../HTML/JS/membresias.js"></script>
+</body>
+
+</html>

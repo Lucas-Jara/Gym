@@ -1,0 +1,225 @@
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Miembros - CuerpoSano</title>
+    <link rel="stylesheet" href="../HTML/CSS/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="menu-container">
+            <button class="menu-btn" id="menu-btn">☰</button>
+            <div class="logo">CuerpoSano</div>
+        </div>
+
+        <button class="menu-btn-right" id="menu-btn-right">☰</button>
+        <nav class="nav-links">
+            <button class="close-btn-right" id="close-btn-right">×</button>
+            <a href="index.html">Inicio</a>
+            <a href="horarios.html">Horario</a>
+            <a href="contacto.html">Contacto</a>
+            <button id="modoNocturnoBtn" class="modo-btn">🌙</button>
+        </nav>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+        <button class="close-btn" id="close-btn">×</button>
+        <ul>
+            <li><a href="clases.html">Clases</a></li>
+            <li><a href="actividades.html">Actividades</a></li>
+            <li><a href="Entrenadores.html">Entrenadores</a></li>
+            <li><a href="miembros.html">Miembros</a></li>
+            <li><a href="membresias.html">Membresias</a></li>
+                  <li><a href="http://localhost:3000/pagos">Pagos</a></li>
+                  <li><a href="http://localhost:3000/ingresos">Reportes de Ingresos</a></li>
+                  <li><a href="http://localhost:3000/asistencia">Reportes de Asistencia</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-container">
+        <section class="gestor">
+            <h1>Gestión de Miembros</h1>
+
+            <div class="btn-row">
+                <button id="abrirMiembroBtn" class="btn btn-save">Nuevo Miembro</button>
+                <button id="buscarMiembroBtn" class="btn btn-save">Consultar Miembro</button>
+            </div>
+
+            <div id="modalMiembro" class="modal">
+                <div class="modal-content">
+                    <form id="miembroForm" class="form-horizontal">
+                        <input type="hidden" id="miembroId" />
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre">Nombre:</label>
+                                <input type="text" id="nombre" name="nombre" required placeholder="Ej: Ana Gómez" />
+                            </div>
+                            <div class="form-group">
+                                <label for="apellido">Apellido:</label>
+                                <input type="text" id="apellido" name="apellido" required placeholder="Ej: Gómez" />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dni">DNI:</label>
+                                <input type="text" id="dni" name="dni" required placeholder="Ej: 12345678" />
+                            </div>
+                            <div class="form-group">
+                                <label for="direccion">Dirección:</label>
+                                <input type="text" id="direccion" name="direccion" required
+                                    placeholder="Ej: Calle Falsa 123" />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telefono">Teléfono:</label>
+                                <input type="text" id="telefono" name="telefono" required
+                                    placeholder="Ej: 11-1234-5678" />
+                            </div>
+                            <div class="form-group">
+                                <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+                                <input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="urlFotoInput">URL de la Foto:</label>
+                                <input type="text" id="urlFotoInput" name="urlFotoInput"
+                                    placeholder="Pega aquí el enlace a la imagen" />
+                            </div>
+                            <div class="form-group" data-only="registro">
+                                <label for="tipoMembresia">Tipo de Membresía:</label>
+                                <select id="tipoMembresia" name="tipoMembresia" required>
+                                    <option value="">Seleccione una opción</option>
+                                    <option value="1">Mensual</option>
+                                    <option value="2">Trimestral</option>
+                                    <option value="3">Anual</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="descuento">Descuento:</label>
+                                <select id="descuento" name="descuento" required>
+                                    <option value="">Seleccione una opción</option>
+                                    <option value="1">Sin descuento</option>
+                                    <option value="2">10%</option>
+                                    <option value="3">20%</option>
+                                    <option value="4">50%</option>
+                                </select>
+                            </div>
+                            <div class="form-group" data-only="registro">
+                                <label for="metodoPago">Método de Pago:</label>
+                                <select id="metodoPago" name="metodoPago" required>
+                                    <option value="">Seleccione una opción</option>
+                                    <option value="1">Efectivo</option>
+                                    <option value="2">Tarjeta de Crédito</option>
+                                    <option value="3">Transferencia</option>
+                                    <option value="4">Débito Automático</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-save">Guardar</button>
+                            <button type="button" id="cancelarFormBtn" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="modalConsulta" class="modal">
+                <div class="modal-content">
+                    <h2>Consultar Miembro</h2>
+                    <input type="text" id="consultaDni" placeholder="Ingrese DNI del miembro">
+                    <div class="btn-group">
+                        <button id="confirmarConsultaBtn" class="btn btn-save">Consultar</button>
+                        <button id="cancelarConsultaBtn" class="btn btn-secondary">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modalAsignarEntrenador" class="modal">
+                <div class="modal-content">
+                    <h3>Asignar Entrenador</h3>
+                    <p>Miembro: <strong id="miembroNombreAsignar"></strong></p>
+                    <label for="selectEntrenador">Seleccione un Entrenador:</label>
+                    <select id="selectEntrenador" required>
+                        <option value="">Cargando entrenadores...</option>
+                    </select>
+                    <div class="btn-group mt-3">
+                        <button id="confirmarAsignacionBtn" class="btn btn-save">Confirmar Asignación</button>
+                        <button id="cancelarAsignacionBtn" class="btn btn-secondary">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modalDetalle" class="modal">
+                <div class="modal-content">
+                    <h2>Detalles del Miembro</h2>
+                    <div id="detalleContenido"></div>
+                    <div class="btn-group">
+                        <button id="btnEditarDetalle" class="btn-small btn btn-edit">Modificar</button>
+                        <button id="btnEliminarDetalle" class="btn-small btn btn-delete">Eliminar</button>
+                        <button id="btnImprimirDetalle" class="btn-small btn btn-save">Imprimir</button>
+                        <button id="cerrarDetalleBtn" class="btn-small btn btn-secondary">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+
+            <table id="miembrosTabla" class="tabla-gestion">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>DNI</th>
+                        <th>Dirección</th>
+                        <th>Teléfono</th>
+                        <th>Fecha Nac.</th>
+                        <th>Foto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <img src="../ASSETS/img/logo-unaj-2016-01.jpg" alt="icono UNAJ" class="unaj-icon">
+            </div>
+            <div class="footer-center">
+                <h2>Ingeniería de Software I - UNAJ</h2>
+            </div>
+            <div class="footer-right">
+                <h2>CuerpoSano</h2>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 CuerpoSano. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../HTML/JS/utils.js"></script>
+    <script src="../HTML/JS/index.js"></script>
+    <script src="../HTML/JS/miembros.js"></script>
+
+</body>
+
+</html>

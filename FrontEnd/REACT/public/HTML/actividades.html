@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Actividades - CuerpoSano</title>
+  <link rel="stylesheet" href="../HTML/CSS/style.css">
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="navbar">
+    <div class="menu-container">
+      <button class="menu-btn" id="menu-btn">☰</button>
+      <div class="logo">CuerpoSano</div>
+    </div>
+
+    <!-- Botón sidebar derecho (solo visible en móvil) -->
+    <button class="menu-btn-right" id="menu-btn-right">☰</button>
+    <nav class="nav-links">
+      <button class="close-btn-right" id="close-btn-right">×</button> <!-- botón cierre -->
+      <a href="index.html">Inicio</a>
+      <a href="horarios.html">Horario</a>
+      <a href="contacto.html">Contacto</a>
+      <button id="modoNocturnoBtn" class="modo-btn">🌙</button>
+    </nav>
+  </header>
+  <!-- ================= SIDEBAR ================= -->
+  <aside id="sidebar" class="sidebar">
+    <button class="close-btn" id="close-btn">×</button>
+    <ul>
+      <li><a href="clases.html">Clases</a></li>
+      <li><a href="actividades.html">Actividades</a></li>
+      <li><a href="Entrenadores.html">Entrenadores</a></li>
+      <li><a href="miembros.html">Miembros</a></li>
+      <li><a href="membresias.html">Membresias</a></li>
+            <li><a href="http://localhost:3000/pagos">Pagos</a></li>
+            <li><a href="http://localhost:3000/ingresos">Reportes de Ingresos</a></li>
+            <li><a href="http://localhost:3000/asistencia">Reportes de Asistencia</a></li>
+  </aside>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="main-container">
+    <section class="gestor">
+      <h1>Gestión de Actividades</h1>
+
+      <!-- ===== BOTONES SUPERIORES ===== -->
+      <div class="btn-row">
+        <button id="abrirActividadBtn" class="btn btn-save">Nueva Actividad</button>
+        <button id="buscarActividadBtn" class="btn btn-save">Consultar Actividad</button>
+      </div>
+
+      <!-- ===== MODAL ===== -->
+      <div id="modalActividad" class="modal">
+        <div class="modal-content">
+          <form id="actividadForm">
+            <input type="hidden" id="actividadId" />
+
+            <div class="form-group">
+              <label for="nombre">Nombre:</label>
+              <input type="text" id="nombre" required placeholder="Ej: Yoga Matutino" />
+            </div>
+
+            <div class="form-group">
+              <label for="descripcion">Descripción:</label>
+              <textarea id="descripcion" required placeholder="Describe la Actividad..."></textarea>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn-save">Guardar</button>
+              <button type="button" id="cancelarFormBtn" class="btn btn-secondary">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+
+      <!-- ===== MODAL CONSULTA (entrada de nombre) ===== -->
+      <div id="modalConsulta" class="modal">
+        <div class="modal-content small">
+          <h2>Consultar Actividad</h2>
+          <input type="text" id="consultaNombre" placeholder="Ingrese nombre de la actividad">
+          <div class="btn-group">
+            <button id="confirmarConsultaBtn" class="btn btn-save">Consultar</button>
+            <button id="cancelarConsultaBtn" class="btn btn-secondary">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MODAL DETALLES DE ACTIVIDAD ===== -->
+      <div id="modalDetalle" class="modal">
+        <div class="modal-content">
+          <h2>Detalles de la Actividad</h2>
+          <div id="detalleContenido"></div>
+          <div class="btn-group">
+            <button id="btnEditarDetalle" class="btn-small btn btn-edit">Modificar</button>
+            <button id="btnEliminarDetalle" class="btn-small btn btn-delete">Eliminar</button>
+            <button id="btnImprimirDetalle" class="btn-small btn btn-save">Imprimir</button>
+            <button id="cerrarDetalleBtn" class="btn-small btn btn-secondary">Cerrar</button>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- ============LISTADO============ -->
+      <h2>Listado de Actividades</h2>
+      <table id="actividadesTabla" class="tabla-gestion">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-left">
+        <img src="../ASSETS/img/logo-unaj-2016-01.jpg" alt="icono UNAJ" class="unaj-icon">
+      </div>
+      <div class="footer-center">
+        <h2>Ingeniería de Software I - UNAJ</h2>
+      </div>
+      <div class="footer-right">
+        <h2>CuerpoSano</h2>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 CuerpoSano. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  <!-- ================= SCRIPT ================= -->
+  <script src="../HTML/JS/actividades.js"></script>
+  <script src="../HTML/JS/utils.js"></script>
+  <script src="../HTML/JS/index.js"></script>
+</body>
+
+</html>
